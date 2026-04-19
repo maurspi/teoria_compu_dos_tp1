@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consigna 4 — Análisis comparativo Java vs PHP</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f5f6fa;
+      color: #1a1d2e;
+      padding: 2rem 1.5rem;
+    }
+    h1 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #1a1d2e;
+      margin-bottom: 1.5rem;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; }
+
+    .header-row {
+      display: grid;
+      grid-template-columns: 200px 1fr 1fr;
+    }
+    .col-label {
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: center;
+      border-radius: 8px 8px 0 0;
+    }
+    .col-java { background: #B5D4F4; color: #0C447C; border: 0.5px solid #85B7EB; }
+    .col-php  { background: #C0DD97; color: #27500A; border: 0.5px solid #97C459; border-left: none; }
+    .col-blank { background: transparent; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 13px;
+      background: #fff;
+    }
+    th, td {
+      padding: 10px 14px;
+      border: 0.5px solid #e2e4ea;
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    th {
+      font-size: 12px;
+      font-weight: 500;
+      color: #6b7280;
+      background: #f5f6fa;
+      width: 200px;
+      text-align: left;
+    }
+    th span { font-weight: 400; font-size: 11px; color: #9ca3af; display: block; margin-top: 2px; }
+    td.java { background: #E6F1FB22; color: #1a1d2e; }
+    td.php  { background: #EAF3DE22; color: #1a1d2e; }
+    code { font-family: 'Fira Code', 'Cascadia Code', monospace; font-size: 12px; background: #f1efe8; padding: 1px 5px; border-radius: 4px; }
+
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 99px;
+      margin: 1px 2px 3px 0;
+    }
+    .pj   { background: #B5D4F4; color: #0C447C; }
+    .pp   { background: #C0DD97; color: #27500A; }
+    .diff { background: #FAEEDA; color: #633806; }
+
+    .conclusion {
+      margin-top: 1.25rem;
+      border: 0.5px solid #e2e4ea;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .conclusion-title {
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #6b7280;
+      background: #f5f6fa;
+      border-bottom: 0.5px solid #e2e4ea;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .conclusion-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .c-card { padding: 14px 16px; font-size: 13px; line-height: 1.6; color: #1a1d2e; }
+    .c-card + .c-card { border-left: 0.5px solid #e2e4ea; }
+    .c-card-label { font-size: 12px; font-weight: 500; margin-bottom: 6px; }
+    .lj { color: #0C447C; }
+    .lp { color: #27500A; }
+
+    @media (max-width: 600px) {
+      .header-row { grid-template-columns: 140px 1fr 1fr; }
+      th { width: 140px; }
+      .conclusion-body { grid-template-columns: 1fr; }
+      .c-card + .c-card { border-left: none; border-top: 0.5px solid #e2e4ea; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Consigna 4 — Análisis comparativo: Java 21 vs PHP 8</h1>
+
+  <div class="header-row">
+    <div class="col-blank"></div>
+    <div class="col-label col-java">Java 21</div>
+    <div class="col-label col-php">PHP 8</div>
+  </div>
+
+  <table>
+    <colgroup>
+      <col style="width:200px">
+      <col>
+      <col>
+    </colgroup>
+
+    <tr>
+      <th>Paradigma(s) soportados</th>
+      <td class="java">
+        <span class="pill pj">OOP</span>
+        <span class="pill pj">Imperativo</span>
+        <span class="pill pj">Funcional (parcial)</span><br>
+        Orientado a objetos como núcleo. Soporte funcional con lambdas y streams desde Java 8.
+      </td>
+      <td class="php">
+        <span class="pill pp">OOP</span>
+        <span class="pill pp">Imperativo</span>
+        <span class="pill pp">Funcional (parcial)</span><br>
+        Nació como lenguaje procedimental. OOP sólida desde PHP 5. Funciones de primera clase.
+      </td>
+    </tr>
+
+    <tr>
+      <th>Sistema de tipos<span>estático/dinámico · fuerte/débil</span></th>
+      <td class="java">
+        <span class="pill pj">Estático</span>
+        <span class="pill pj">Fuerte</span><br>
+        El tipo se fija en compilación y no puede cambiar. El compilador rechaza asignaciones incompatibles antes de ejecutar.
+      </td>
+      <td class="php">
+        <span class="pill pp">Dinámico</span>
+        <span class="pill diff">Débil</span><br>
+        El tipo se determina en ejecución y puede cambiar. PHP coerciona tipos automáticamente: <code>"5" + 3 → 8</code>.
+      </td>
+    </tr>
+
+    <tr>
+      <th>Binding de tipos predominante</th>
+      <td class="java">
+        <span class="pill pj">Estático (compilación)</span><br>
+        <code>int edad = 22</code> — el binding ocurre cuando <code>javac</code> procesa el archivo. El tipo queda ligado para siempre. Binding dinámico solo en polimorfismo.
+      </td>
+      <td class="php">
+        <span class="pill pp">Dinámico (ejecución)</span><br>
+        <code>$edad = 22</code> — el binding ocurre al asignar el valor. Una misma variable puede ser <code>int</code>, luego <code>string</code>, luego <code>array</code>.
+      </td>
+    </tr>
+
+    <tr>
+      <th>Modelo de alcance</th>
+      <td class="java">
+        <span class="pill pj">Lexicográfico estático</span><br>
+        Los métodos ven los campos de la clase directamente. Una variable local puede ocultar un campo (shadowing). El alcance queda fijo en compilación.
+      </td>
+      <td class="php">
+        <span class="pill pp">Lexicográfico estático</span><br>
+        Las funciones NO ven variables globales automáticamente — se necesita declarar <code>global $var</code>. Más aislado que Java por defecto.
+      </td>
+    </tr>
+
+    <tr>
+      <th>Sintaxis general</th>
+      <td class="java">
+        <span class="pill pj">Verboso</span>
+        <span class="pill pj">Llaves { }</span>
+        <span class="pill pj">Case-sensitive</span><br>
+        Requiere declarar tipos, modificadores (<code>public</code>, <code>static</code>) y tipo de retorno. Cada sentencia termina en <code>;</code>.
+      </td>
+      <td class="php">
+        <span class="pill pp">Conciso</span>
+        <span class="pill pp">Llaves { }</span>
+        <span class="pill diff">Semi case-sensitive</span><br>
+        Variables con <code>$</code>, sin declaración de tipo obligatoria. Funciones nativas no son case-sensitive (<code>strlen = STRLEN</code>).
+      </td>
+    </tr>
+
+    <tr>
+      <th>Gestión de memoria</th>
+      <td class="java">
+        Automática vía <strong>Garbage Collector (GC)</strong>. Locales en stack, objetos en heap, clases en Metaspace. Sin <code>free()</code> manual.
+      </td>
+      <td class="php">
+        Automática vía <strong>conteo de referencias + GC</strong>. Variables locales en stack de la solicitud. Sin persistencia entre requests en modo web.
+      </td>
+    </tr>
+
+    <tr>
+      <th>Detección de errores de tipo</th>
+      <td class="java">
+        <span class="pill pj">En compilación</span><br>
+        <code>int x = "hola"</code> → error antes de ejecutar. El <code>.class</code> no se genera.
+      </td>
+      <td class="php">
+        <span class="pill diff">En ejecución</span><br>
+        <code>function f(int $x){}</code> + <code>f("hola")</code> → <code>TypeError</code> al llamar la función, no antes.
+      </td>
+    </tr>
+
+    <tr>
+      <th>Casos de uso típicos en SI</th>
+      <td class="java">
+        Sistemas empresariales (ERP, CRM), microservicios (Spring Boot), APIs REST de alta concurrencia, aplicaciones bancarias, sistemas con lógica de negocio compleja y larga vida útil.
+      </td>
+      <td class="php">
+        Sitios web y CMS (WordPress, Drupal), e-commerce (Magento), backends web medianos, APIs REST ágiles, sistemas de gestión académica o institucional con despliegue rápido.
+      </td>
+    </tr>
+  </table>
+
+  <div class="conclusion">
+    <div class="conclusion-title">Conclusión — ¿cuándo elegir cada uno?</div>
+    <div class="conclusion-body">
+      <div class="c-card">
+        <div class="c-card-label lj">Elegir Java cuando...</div>
+        El proyecto requiere alta confiabilidad y mantenimiento a largo plazo. El tipado estático y la detección de errores en compilación reducen drásticamente los bugs en producción. Ideal para sistemas de información críticos (finanzas, salud, logística) donde un error de tipos puede tener consecuencias graves, y donde trabajan equipos grandes que se benefician del contrato explícito entre componentes que impone el compilador.
+      </div>
+      <div class="c-card">
+        <div class="c-card-label lp">Elegir PHP cuando...</div>
+        El proyecto es una aplicación web con ciclo de desarrollo corto y despliegue sencillo. La flexibilidad dinámica permite iterar rápido y adaptar estructuras de datos sobre la marcha. Ideal para sistemas de información institucionales de escala media (portales académicos, intranets, e-commerce), donde el equipo es pequeño, la velocidad de entrega es prioritaria y el costo de infraestructura debe ser bajo.
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
